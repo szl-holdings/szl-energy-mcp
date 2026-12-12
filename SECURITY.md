@@ -17,3 +17,10 @@ public issue for a suspected vulnerability.
 - Suspected vulnerabilities are triaged fail-closed: assume impact until ruled out.
 - Fixes land through the branch / PR / CI lane (direct pushes to the default
   branch are blocked org-wide).
+
+## Reporting a Vulnerability
+
+Report suspected vulnerabilities privately to security@szlholdings.com,
+or via the GitHub private advisory form:
+
+https://github.com/szl-holdings/szl-energy-mcp/security/advisories/new
