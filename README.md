@@ -4,6 +4,10 @@
 
 From the estate frontier study (2026-11-15, item 8): the Upstage korean-tax-calc-MCP pattern, applied to our vertical — energy metering. MCP + receipts is an empty lane; this is the estate's first vertical MCP.
 
+## Scope and data boundary
+
+This repository is an energy-metering vertical MCP server. The public dataset is accessed through a moving main reference. Each result carries a source URL, SHA-256 of retrieved bytes, schema and fetch time. MCP request lines are bounded to 16,384 characters, duplicate JSON keys and non-finite literals are rejected, and remote JSON reads are capped at 1 MiB per request. No provider writes or training are part of this repository. Clinical status is UNKNOWN: the excerpt does not state that the repository is non-clinical or that it excludes PHI or patient data.
+
 ## Tools
 
 | Tool | Returns | Receipt carried |
@@ -51,3 +55,16 @@ The new GitHub CI workflow runs offline deterministic request/receipt tests on
 Python 3.9 and 3.12. These tests do not establish that a Cloudflare MCP route,
 Hugging Face dataset signer, NVML sampler, carbon calculation or deployment is
 operational. No provider writes or training are part of this repository.
+
+
+
+## What this is NOT
+
+- It does not authenticate the dataset issuer or an immutable revision; revisions remain unpinned.
+- Local hashing is not signature or publisher proof. Responses carry `issuer_signature_verified=false` and `source_revision_verified=false`.
+- A zero-row rollup means `NO_MEASUREMENT_AVAILABLE`, not a measured observation of zero joules. Zero source receipts produce `NO_MEASUREMENT_RECEIPTS_OBSERVED`, and a zero source total is not evidence of measured zero consumption.
+- It does not independently verify NVML or the rollup issuer. No independent energy, carbon or production claim follows from the interface.
+- Battery receipts provide hardware context only; no joules are inferred.
+- Energy listings stop before the 200-item cap and battery listings before 500. Reaching a cap returns `UNAVAILABLE`, not an authoritative incomplete catalog or a claim of global absence.
+- Output errors use fixed safe reason codes rather than reflecting remote exception text or caller data.
+- Offline deterministic CI tests on Python 3.9 and 3.12 do not establish that a Cloudflare MCP route, Hugging Face dataset signer, NVML sampler, carbon calculation or deployment is operational.
